@@ -92,7 +92,13 @@ and update the counts in `README.md`, `test-data/README.md`, `CONTRIBUTING.md`,
    `rust/Cargo.toml` (+ `cargo build` to refresh `Cargo.lock`),
    `js/package.json`, `typescript/package.json`.
 3. Commit "Release X.Y.Z"; tag `vX.Y.Z` **and** `go/vX.Y.Z`; push both tags.
-4. `gh release create vX.Y.Z` with the CHANGELOG section as notes.
+4. `gh release create vX.Y.Z` with the CHANGELOG section as notes. Publishing
+   the release triggers `wheels-fast.yml`, which builds the
+   `mpc-designation-fast` wheels and sdist and attaches them to the release
+   (if a runner job is cancelled, `gh run rerun --failed`; the attach step
+   runs once all builds succeed). Update the `--find-links .../vX.Y.Z` URLs in
+   `python-fast/README.md`, `python/README.md`, `docs/DISTRIBUTION.md` and the
+   release notes.
 5. PyPI: build in a scratch venv (`python -m build`), `twine check`, smoke-test
    the wheel in a clean venv, `twine upload` (credentials in `~/.pypirc`),
    then verify `pip install mpc-designation==X.Y.Z`.

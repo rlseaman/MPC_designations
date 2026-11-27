@@ -1,11 +1,12 @@
 name: Build mpc-designation-fast wheels
 
 # Builds abi3 wheels (one per platform, CPython >= 3.9) and an sdist for
-# python-fast/. Runs on release tags and on demand; the artifacts are
-# uploaded to PyPI by hand (twine), like the pure-Python package.
+# python-fast/. When a GitHub release is published, the files are attached to
+# it (the package is distributed from the release, not PyPI, for now). Manual
+# runs only build, leaving the files as workflow artifacts.
 on:
-  push:
-    tags: [ 'v*' ]
+  release:
+    types: [published]
   workflow_dispatch:
 
 jobs:
@@ -52,3 +53,20 @@ jobs:
         with:
           name: sdist
           path: dist/*.tar.gz
+
+  publish:
+    name: Attach to GitHub release
+    if: github.event_name == 'release'
+    needs: [wheels, sdist]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Upload wheels and sdist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/* --clobber --repo "${{ github.repository }}"

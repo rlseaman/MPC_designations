@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `mpc-designation-fast` is distributed from the GitHub release rather than
+  PyPI for now (`pip install mpc-designation-fast --find-links
+  https://github.com/rlseaman/MPC_designations/releases/expanded_assets/vX.Y.Z`).
+  `wheels-fast.yml` now runs when a release is published and attaches the
+  wheels and sdist to it; manual runs still only build. The 1.1.5 files were
+  attached by hand.
+
 ## [1.1.5] — 2026-11-18
 
 ### Added
